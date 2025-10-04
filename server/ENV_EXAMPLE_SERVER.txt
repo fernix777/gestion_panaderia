@@ -1,0 +1,8 @@
+# Server (Render)
+# Set these in Render -> Environment
+CORS_ORIGIN=https://your-frontend.vercel.app
+PORT=10000
+# Persistencia (apunta al disco /data)
+DB_PATH=/data/pos.sqlite
+UPLOADS_DIR=/data/uploads
+# JWT_SECRET=define-si-tu-app-lo-usa

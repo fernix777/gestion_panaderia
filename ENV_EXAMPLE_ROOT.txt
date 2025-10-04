@@ -1,0 +1,6 @@
+# Frontend (Vite)
+# Set this on Vercel Project Settings -> Environment Variables
+VITE_API_URL=https://your-backend.onrender.com
+
+# Local development example (optional)
+# VITE_API_URL=http://localhost:5174
