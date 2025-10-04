@@ -23,9 +23,15 @@ app.use(cors({ origin: CORS_ORIGIN }));
 app.use(express.json());
 app.use(morgan('dev'));
 
-// Static uploads
-const UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(process.cwd(), 'server', 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+// Static uploads (with fallback if unwritable)
+let UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(process.cwd(), 'server', 'uploads');
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+} catch (e) {
+  console.warn(`[uploads] Cannot create ${UPLOADS_DIR} (${e?.code}). Falling back to project path.`);
+  UPLOADS_DIR = path.join(process.cwd(), 'server', 'uploads');
+  if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
 app.use('/uploads', express.static(UPLOADS_DIR));
 
 app.get('/health', (_req, res) => {

@@ -5,9 +5,17 @@ import bcrypt from 'bcryptjs';
 
 const DEFAULT_DATA_DIR = path.join(process.cwd(), 'server', 'data');
 const DB_PATH_ENV = process.env.DB_PATH;
-const DB_PATH = DB_PATH_ENV || path.join(DEFAULT_DATA_DIR, 'pos.sqlite');
-const DB_DIR = path.dirname(DB_PATH);
-if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+let DB_PATH = DB_PATH_ENV || path.join(DEFAULT_DATA_DIR, 'pos.sqlite');
+let DB_DIR = path.dirname(DB_PATH);
+try {
+  if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+} catch (e) {
+  // Fallback to default project path if not writable (e.g., /data without disk)
+  console.warn(`[db] Cannot create directory ${DB_DIR} (${e?.code}). Falling back to default project path.`);
+  DB_PATH = path.join(DEFAULT_DATA_DIR, 'pos.sqlite');
+  DB_DIR = path.dirname(DB_PATH);
+  if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+}
 
 export const db = new Database(DB_PATH);
 db.pragma('journal_mode = WAL');
