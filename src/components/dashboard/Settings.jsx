@@ -115,6 +115,8 @@ export default function Settings() {
           </button>
         </div>
       </div>
+      <div className="p-4 border rounded-xl">
+        <div className="font-medium mb-2">Contador de sesión</div>
         <div className="flex items-center gap-3">
           <label className="inline-flex items-center cursor-pointer select-none">
             <input type="checkbox" className="sr-only" checked={enabled} onChange={e=>setEnabled(e.target.checked)} />
